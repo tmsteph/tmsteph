@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grab list</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 19px;
+    line-height: 1.4;
+    background: #ffffff;
+    color: #16181d;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: #14161a; color: #eceef1; }
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.7rem; margin: 4px 0 6px; }
+  .sub { margin: 0 0 10px; opacity: .72; font-size: .95rem; }
+  h2 {
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin: 26px 0 8px;
+    opacity: .75;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-bottom: 1px solid rgba(128,128,128,.28); }
+  li:last-child { border-bottom: none; }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 10px 6px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    accent-color: #1f7a3d;
+  }
+  .note { opacity: .65; font-size: .9em; }
+  input[type="checkbox"]:checked ~ .text { opacity: .5; text-decoration: line-through; }
+  .progress { margin: 14px 0 0; font-size: .95rem; opacity: .72; }
+  button.reset {
+    margin-top: 26px;
+    font-size: 1rem;
+    padding: 12px 18px;
+    min-height: 48px;
+    border-radius: 10px;
+    border: 1px solid rgba(128,128,128,.5);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main>
+  <h1>Grab list</h1>
+  <p class="sub">Things to grab on the US side and bring down to Mexico.</p>
+  <p class="progress" id="progress"></p>
+
+  <h2>First</h2>
+  <ul>
+    <li><label><input type="checkbox" id="clothes-to-wash"><span class="text">Bring clothes to wash <span class="note">(from Rosarito, to wash at home)</span></span></label></li>
+    <li><label><input type="checkbox" id="phone-charger"><span class="text">Phone charger <span class="note">(from Rosarito)</span></span></label></li>
+  </ul>
+
+  <h2>Medicine and health</h2>
+  <ul>
+    <li><label><input type="checkbox" id="medicine"><span class="text">Medicine (Hyland&rsquo;s Baby Oral Pain Relief, nighttime) <span class="note">&mdash; Sprouts</span></span></label></li>
+    <li><label><input type="checkbox" id="spray-medicine"><span class="text">Spray medicine (Beekeeper&rsquo;s Naturals Kid&rsquo;s Propolis throat spray) <span class="note">&mdash; Sprouts</span></span></label></li>
+    <li><label><input type="checkbox" id="caffeine-pills" checked><span class="text">Caffeine pills <span class="note">(ordered)</span></span></label></li>
+  </ul>
+
+  <h2>Food and kitchen</h2>
+  <ul>
+    <li><label><input type="checkbox" id="salt"><span class="text">Salt</span></label></li>
+    <li><label><input type="checkbox" id="bay-leaves"><span class="text">Bay leaves</span></label></li>
+    <li><label><input type="checkbox" id="peanut-butter"><span class="text">Peanut butter</span></label></li>
+    <li><label><input type="checkbox" id="milk"><span class="text">Milk</span></label></li>
+    <li><label><input type="checkbox" id="pistachios"><span class="text">Pistachios</span></label></li>
+    <li><label><input type="checkbox" id="butter"><span class="text">Butter</span></label></li>
+    <li><label><input type="checkbox" id="frozen-pizza"><span class="text">Frozen pizza</span></label></li>
+    <li><label><input type="checkbox" id="chicken"><span class="text">Chicken</span></label></li>
+    <li><label><input type="checkbox" id="mason-jar-lids"><span class="text">Mason jar lids <span class="note">&mdash; from home</span></span></label></li>
+    <li><label><input type="checkbox" id="coffee"><span class="text">Coffee <span class="note">&mdash; Sprouts or home</span></span></label></li>
+    <li><label><input type="checkbox" id="tortillas"><span class="text">Tortillas <span class="note">&mdash; Vons</span></span></label></li>
+    <li><label><input type="checkbox" id="trash-bags"><span class="text">Trash bags</span></label></li>
+  </ul>
+
+  <h2>For Ori</h2>
+  <ul>
+    <li><label><input type="checkbox" id="ori-clothes"><span class="text">Warm weather clothes for Ori <span class="note">&mdash; from home</span></span></label></li>
+  </ul>
+
+  <h2>Errands</h2>
+  <ul>
+    <li><label><input type="checkbox" id="mailbox"><span class="text">Check the mailbox</span></label></li>
+  </ul>
+
+  <button class="reset" id="reset" type="button">Uncheck everything</button>
+</main>
+<script>
+  (function () {
+    var KEY = 'grab-list-kristin-v1';
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"]'));
+    var progress = document.getElementById('progress');
+
+    function render() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      progress.textContent = done + ' of ' + boxes.length + ' done';
+    }
+    function save() {
+      var state = {};
+      boxes.forEach(function (b) { state[b.id] = b.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var state = JSON.parse(raw);
+        boxes.forEach(function (b) {
+          if (Object.prototype.hasOwnProperty.call(state, b.id)) b.checked = !!state[b.id];
+        });
+      }
+    } catch (e) {}
+    boxes.forEach(function (b) {
+      b.addEventListener('change', function () { save(); render(); });
+    });
+    document.getElementById('reset').addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      save(); render();
+    });
+    render();
+  })();
+</script>
+</body>
+</html>
