@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe book</title>
+<meta name="description" content="Thomas's recipe book. Simple recipes, written down so they don't get lost.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+    background: #fffaf2;
+    color: #241a12;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1a140f; color: #f3e9dc; }
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 18px 56px; }
+  h1 { font-size: 1.9rem; margin: 4px 0 6px; }
+  .sub { margin: 0 0 8px; opacity: .72; font-size: .95rem; }
+  nav { margin: 18px 0 4px; }
+  nav a {
+    display: block;
+    padding: 14px 4px;
+    min-height: 52px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(160,120,70,.35);
+  }
+  article { margin-top: 36px; }
+  h2 { font-size: 1.55rem; margin: 0 0 4px; }
+  .source { margin: 0 0 16px; opacity: .7; font-size: .92rem; }
+  h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin: 22px 0 8px;
+    opacity: .75;
+  }
+  ul, ol { margin: 0; padding-left: 1.35em; }
+  li { margin: 0 0 10px; }
+  footer { margin-top: 48px; opacity: .65; font-size: .9rem; }
+  footer a { color: inherit; }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main>
+  <h1>Recipe book</h1>
+  <p class="sub">Simple recipes, written down so they don't get lost.</p>
+
+  <nav aria-label="Recipes">
+    <a href="#chickpea-curry">Chickpea Curry</a>
+    <!-- ADD NEW RECIPES: add one nav link here, then copy a recipe
+         <article> block below and change the title, source line,
+         ingredients list, and steps. Keep the id matching the link. -->
+  </nav>
+
+  <article id="chickpea-curry">
+    <h2>Chickpea Curry</h2>
+    <p class="source">From Thomas's notes, Dec 19, 2026.</p>
+
+    <h3>Ingredients</h3>
+    <ul>
+      <li>Onions, finely sliced</li>
+      <li>Butter</li>
+      <li>2 tsp curry</li>
+      <li>2 tsp mustard seed</li>
+      <li>Coconut milk</li>
+      <li>2 cans garbanzo beans</li>
+      <li>Chicken stock, if needed</li>
+      <li>A few tablespoons tomato paste</li>
+      <li>Salt and pepper</li>
+    </ul>
+
+    <h3>Steps</h3>
+    <ol>
+      <li>Heat skillet, heat butter, add onions once they sizzle when you put them in the butter.</li>
+      <li>Cook onions on medium heat, continuously checking on it.</li>
+      <li>Cook onions down till soft, mushy and sweet.</li>
+      <li>Once onions are cooked, add a little more butter so that there is oil for the spices you are going to put in.</li>
+      <li>Stir in your spices: 2 tsp of curry, 2 tsp mustard seed.</li>
+      <li>Dissolve the spices into the butter.</li>
+      <li>Give it a few minutes, constantly stirring. Don't burn the spices.</li>
+      <li>After a few minutes, add in the coconut milk. Incorporate it all.</li>
+      <li>Bring the coconut milk to a simmer and add the garbanzo beans. I use two cans of beans.</li>
+      <li>If it seems like not enough liquid, add some chicken stock.</li>
+      <li>Let it hang out and simmer for a bit, making sure the beans get soft.</li>
+      <li>The last 5 minutes, mix in a few tablespoons of tomato paste.</li>
+      <li>Salt and pepper.</li>
+    </ol>
+  </article>
+
+  <!-- ADD NEW RECIPES HERE: copy the <article> block above.
+       One recipe = one article: title, source line, ingredients, steps. -->
+
+  <footer>
+    <p><a href="/">tmsteph.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
