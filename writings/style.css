@@ -1,0 +1,22 @@
+body.writings-page{background:linear-gradient(180deg,#dff4ff 0,#fffdf6 420px);color:var(--ink)}
+.writing-wrap{width:min(820px,calc(100% - 32px));margin:0 auto;padding:28px 0 70px}
+.writing-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:0 0 44px;font-size:.95rem;font-weight:700;color:var(--blue)}
+.writing-nav a:hover{text-decoration:underline}
+.writing-hero{border-bottom:1px solid var(--line);padding:0 0 28px}
+.writing-hero h1{font-size:clamp(2.3rem,7vw,4rem);line-height:1.08;letter-spacing:-.04em;margin:.22em 0 .45em;overflow-wrap:break-word}
+.writing-hero .lede{font-size:clamp(1.1rem,2.5vw,1.35rem);line-height:1.5;color:var(--ink-soft);margin:0}
+.writing-meta{font-size:.9rem;color:var(--ink-soft);margin:22px 0 0}
+.writing-body{padding:18px 0 12px;font-family:Georgia,serif;font-size:1.15rem;line-height:1.82}
+.writing-body p{margin:1.2em 0;overflow-wrap:break-word}
+.writing-body a,.writing-sources a{color:var(--blue);text-decoration:underline;text-underline-offset:.15em}
+.writing-sources{padding:22px 20px;background:#fff;border:1px solid var(--line);border-radius:18px;font-size:.94rem;line-height:1.75;overflow-wrap:anywhere}
+.writing-sources h2{font-size:1.15rem;margin:0 0 12px;letter-spacing:0}
+.writing-sources p{margin:0}
+.writing-card-list{display:grid;gap:15px;margin:24px 0 45px}
+.writing-card{display:block;background:rgba(255,255,255,.91);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(44,83,110,.06)}
+.writing-card:hover{border-color:var(--blue)}
+.writing-card h2{font-size:clamp(1.25rem,3.5vw,1.6rem);margin:0 0 8px;line-height:1.25;letter-spacing:-.02em}
+.writing-card p{margin:0;color:var(--ink-soft)}.writing-card small{color:var(--green);font-weight:800;display:block;margin-bottom:8px}
+.writing-archive{font-size:1.15rem}.writing-archive ul{padding-left:1.25em}.writing-archive a{color:var(--blue);text-decoration:underline}
+.writing-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:42px;padding-top:24px;font-weight:700;color:var(--blue)}
+@media(max-width:520px){.writing-wrap{width:calc(100% - 28px);padding-top:20px}.writing-nav{margin-bottom:28px}.writing-card{padding:18px}.writing-body{font-size:1.08rem;line-height:1.72}}
